@@ -206,15 +206,35 @@
   footer{border-top:1px solid var(--line);padding:26px 0 50px;color:var(--muted);
     font-size:.85rem}
   footer code{font-family:"Fira Code",monospace;color:var(--paper)}
+
+  /* ---------- language switcher ---------- */
+  .hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap}
+  .lang-switch{display:flex;gap:4px;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:999px}
+  .lang-btn{font-family:"Outfit",sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.08em;min-width:44px;
+    padding:6px 12px;border:none;border-radius:999px;background:transparent;color:var(--muted);cursor:pointer;
+    transition:background .2s,color .2s}
+  .lang-btn:hover:not(.active){background:var(--panel-2);color:var(--paper)}
+  .lang-btn.active{background:#f58220;color:var(--ink);cursor:default}
+  .lang-btn:focus-visible{outline:2px solid #f58220;outline-offset:2px}
+  /* comparison card: wrap at spaces instead of mid-word (longer EN/ES/DE lines) */
+  .readout[data-i18n-html="cmpLines"]{word-break:normal;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <header class="hero">
-    <p class="eyebrow">Ściąga · <b>JavaScript String</b></p>
-    <h1>Metody klasy <em>String</em></h1>
-    <p class="lede">Interaktywny przegląd <strong>11 metod i właściwości</strong> tekstowych używanych w lekcji <strong>„Input System — Turniej"</strong>. Wpisz tekst w piaskownicę po lewej i obserwuj wyniki na żywo, albo testuj każdą metodę osobno na kartach.</p>
+    <div class="hero-top">
+      <p class="eyebrow" data-i18n-html="eyebrow">Ściąga · <b>JavaScript String</b></p>
+      <div class="lang-switch" role="group" aria-label="Język / Language / Idioma / Sprache">
+        <button type="button" class="lang-btn" data-lang="pl" lang="pl" title="Polski" aria-label="Polski">PL</button>
+        <button type="button" class="lang-btn" data-lang="en" lang="en" title="English" aria-label="English">EN</button>
+        <button type="button" class="lang-btn" data-lang="es" lang="es" title="Español" aria-label="Español">ES</button>
+        <button type="button" class="lang-btn" data-lang="de" lang="de" title="Deutsch" aria-label="Deutsch">DE</button>
+      </div>
+    </div>
+    <h1 data-i18n-html="h1">Metody klasy <em>String</em></h1>
+    <p class="lede" data-i18n-html="lede">Interaktywny przegląd <strong>11 metod i właściwości</strong> tekstowych używanych w lekcji <strong>„Input System — Turniej"</strong>. Wpisz tekst w piaskownicę po lewej i obserwuj wyniki na żywo, albo testuj każdą metodę osobno na kartach.</p>
     <div class="legend">
       <span><i style="background:var(--c-trim)"></i>trim()</span>
       <span><i style="background:var(--c-upper)"></i>toUpperCase()</span>
@@ -235,7 +255,7 @@
     <!-- ===== LIVE PLAYGROUND ===== -->
     <aside class="playground">
       <div class="bar">
-        <h2><span class="pulse-dot"></span> Piaskownica</h2>
+        <h2><span class="pulse-dot"></span> <span data-i18n="sandbox">Piaskownica</span></h2>
       </div>
       <div class="playground-body">
         <input class="play-input" id="playInput" placeholder="Wpisz tekst i obserwuj…" value="  Hello JavaScript  ">
@@ -248,69 +268,69 @@
 
       <!-- trim() -->
       <article class="card" style="--accent:var(--c-trim)">
-        <span class="name">.trim() <span class="tag">metoda</span></span>
-        <p class="desc">Usuwa białe znaki (spacje, tabulatory) z <strong>początku i końca</strong> stringa. Nie zmienia środka tekstu.</p>
+        <span class="name">.trim() <span class="tag" data-i18n="tagMethod">metoda</span></span>
+        <p class="desc" data-i18n-html="dTrim">Usuwa białe znaki (spacje, tabulatory) z <strong>początku i końca</strong> stringa. Nie zmienia środka tekstu.</p>
         <div class="stage">
           <input class="field" id="trimIn" placeholder="  spróbuj ze spacjami  " value="  Giganci  ">
           <div class="readout" id="trimOut"></div>
         </div>
         <code class="snippet"><span class="k">let</span> clean = text.<span class="m">trim</span>();
-<span class="c">// "  Ala  " → "Ala"</span></code>
+<span class="c" data-i18n="cTrim">// "  Ala  " → "Ala"</span></code>
       </article>
 
       <!-- toUpperCase() -->
       <article class="card" style="--accent:var(--c-upper)">
-        <span class="name">.toUpperCase() <span class="tag">metoda</span></span>
-        <p class="desc">Zwraca <strong>nowy string</strong> z wszystkimi literami zamienionymi na wielkie. Oryginał się nie zmienia.</p>
+        <span class="name">.toUpperCase() <span class="tag" data-i18n="tagMethod">metoda</span></span>
+        <p class="desc" data-i18n-html="dUpper">Zwraca <strong>nowy string</strong> z wszystkimi literami zamienionymi na wielkie. Oryginał się nie zmienia.</p>
         <div class="stage">
           <input class="field" id="upperIn" placeholder="wpisz tekst…" value="hello">
           <div class="readout" id="upperOut"></div>
         </div>
         <code class="snippet"><span class="k">let</span> big = text.<span class="m">toUpperCase</span>();
-<span class="c">// "ala" → "ALA"</span></code>
+<span class="c" data-i18n="cUpper">// "ala" → "ALA"</span></code>
       </article>
 
       <!-- toLowerCase() -->
       <article class="card" style="--accent:var(--c-lower)">
-        <span class="name">.toLowerCase() <span class="tag">metoda</span></span>
-        <p class="desc">Zwraca nowy string z wszystkimi literami zamienionymi na <strong>małe</strong>. Przydatne przed porównywaniem.</p>
+        <span class="name">.toLowerCase() <span class="tag" data-i18n="tagMethod">metoda</span></span>
+        <p class="desc" data-i18n-html="dLower">Zwraca nowy string z wszystkimi literami zamienionymi na <strong>małe</strong>. Przydatne przed porównywaniem.</p>
         <div class="stage">
           <input class="field" id="lowerIn" placeholder="wpisz tekst…" value="JavaScript">
           <div class="readout" id="lowerOut"></div>
         </div>
         <code class="snippet"><span class="k">let</span> small = text.<span class="m">toLowerCase</span>();
-<span class="c">// "ALA" → "ala"</span></code>
+<span class="c" data-i18n="cLower">// "ALA" → "ala"</span></code>
       </article>
 
       <!-- .length -->
       <article class="card" style="--accent:var(--c-length)">
-        <span class="name">.length <span class="tag">właściwość</span></span>
-        <p class="desc">Zwraca <strong>liczbę znaków</strong> w stringu (łącznie ze spacjami). Uwaga: to właściwość — <strong>bez nawiasów!</strong></p>
+        <span class="name">.length <span class="tag" data-i18n="tagProp">właściwość</span></span>
+        <p class="desc" data-i18n-html="dLength">Zwraca <strong>liczbę znaków</strong> w stringu (łącznie ze spacjami). Uwaga: to właściwość — <strong>bez nawiasów!</strong></p>
         <div class="stage">
           <input class="field" id="lengthIn" placeholder="wpisz tekst…" value="Giganci">
           <div class="readout" id="lengthOut"></div>
         </div>
         <code class="snippet"><span class="k">let</span> len = text.<span class="m">length</span>;
-<span class="c">// "abc" → 3 (bez nawiasów!)</span></code>
+<span class="c" data-i18n="cLength">// "abc" → 3 (bez nawiasów!)</span></code>
       </article>
 
       <!-- includes() -->
       <article class="card" style="--accent:var(--c-includes)">
-        <span class="name">.includes() <span class="tag">metoda</span></span>
-        <p class="desc">Sprawdza, czy string zawiera podany fragment. Zwraca <strong>true</strong> albo <strong>false</strong>. Rozróżnia wielkość liter!</p>
+        <span class="name">.includes() <span class="tag" data-i18n="tagMethod">metoda</span></span>
+        <p class="desc" data-i18n-html="dIncludes">Sprawdza, czy string zawiera podany fragment. Zwraca <strong>true</strong> albo <strong>false</strong>. Rozróżnia wielkość liter!</p>
         <div class="stage">
           <input class="field" id="includesIn" placeholder="wpisz zdanie…" value="Lubię JavaScript!">
           <input class="field" id="includesNeedle" placeholder="szukany fragment…" value="java" style="margin-top:6px">
           <div class="readout" id="includesOut"></div>
         </div>
         <code class="snippet"><span class="k">let</span> found = text.<span class="m">includes</span>(<span class="s">"java"</span>);
-<span class="c">// rozróżnia WIELKIE/małe!</span></code>
+<span class="c" data-i18n="cIncludes">// rozróżnia WIELKIE/małe!</span></code>
       </article>
 
       <!-- split() -->
       <article class="card" style="--accent:var(--c-split)">
-        <span class="name">.split() <span class="tag">metoda</span></span>
-        <p class="desc">Rozbija string na <strong>tablicę</strong> według podanego separatora. <code style="font-family:'Fira Code',monospace;color:var(--c-split)">split("")</code> — każdy znak osobno.</p>
+        <span class="name">.split() <span class="tag" data-i18n="tagMethod">metoda</span></span>
+        <p class="desc" data-i18n-html="dSplit">Rozbija string na <strong>tablicę</strong> według podanego separatora. <code style="font-family:'Fira Code',monospace;color:var(--c-split)">split("")</code> — każdy znak osobno.</p>
         <div class="stage">
           <input class="field" id="splitIn" placeholder="wpisz tekst…" value="one-two-three">
           <input class="field" id="splitSep" placeholder="separator…" value="-" style="margin-top:6px;width:80px">
@@ -322,8 +342,8 @@
 
       <!-- join() -->
       <article class="card" style="--accent:var(--c-join)">
-        <span class="name">.join() <span class="tag">metoda tablicy</span></span>
-        <p class="desc">Skleja elementy tablicy w <strong>jeden string</strong>, wstawiając między nie podany łącznik.</p>
+        <span class="name">.join() <span class="tag" data-i18n="tagArrMethod">metoda tablicy</span></span>
+        <p class="desc" data-i18n-html="dJoin">Skleja elementy tablicy w <strong>jeden string</strong>, wstawiając między nie podany łącznik.</p>
         <div class="stage">
           <input class="field" id="joinIn" placeholder="elementy po przecinku…" value="G,i,g,a,n,c,i">
           <input class="field" id="joinGlue" placeholder="łącznik…" value="." style="margin-top:6px;width:80px">
@@ -335,8 +355,8 @@
 
       <!-- split + reverse + join -->
       <article class="card" style="--accent:var(--c-reverse)">
-        <span class="name">split→reverse→join <span class="tag">łańcuch</span></span>
-        <p class="desc"><strong>Odwracanie tekstu</strong> — łańcuch trzech metod: rozbij na znaki, odwróć tablicę, sklej z powrotem.</p>
+        <span class="name">split→reverse→join <span class="tag" data-i18n="tagChain">łańcuch</span></span>
+        <p class="desc" data-i18n-html="dReverse"><strong>Odwracanie tekstu</strong> — łańcuch trzech metod: rozbij na znaki, odwróć tablicę, sklej z powrotem.</p>
         <div class="stage">
           <input class="field" id="reverseIn" placeholder="wpisz tekst…" value="programowanie">
           <div class="readout" id="reverseOut"></div>
@@ -348,8 +368,8 @@
 
       <!-- replaceAll() -->
       <article class="card" style="--accent:var(--c-replaceall)">
-        <span class="name">.replaceAll() <span class="tag">metoda</span></span>
-        <p class="desc">Zamienia <strong>wszystkie wystąpienia</strong> podanego fragmentu na inny tekst.</p>
+        <span class="name">.replaceAll() <span class="tag" data-i18n="tagMethod">metoda</span></span>
+        <p class="desc" data-i18n-html="dReplaceAll">Zamienia <strong>wszystkie wystąpienia</strong> podanego fragmentu na inny tekst.</p>
         <div class="stage">
           <input class="field" id="replaceAllIn" placeholder="wpisz tekst…" value="bug w kodzie i kolejny bug">
           <div style="display:flex;gap:6px;margin-top:6px;width:100%">
@@ -359,13 +379,13 @@
           <div class="readout" id="replaceAllOut"></div>
         </div>
         <code class="snippet"><span class="k">let</span> fixed = text.<span class="m">replaceAll</span>(<span class="s">"bug"</span>, <span class="s">"***"</span>);
-<span class="c">// zamienia KAŻDE wystąpienie</span></code>
+<span class="c" data-i18n="cReplaceAll">// zamienia KAŻDE wystąpienie</span></code>
       </article>
 
       <!-- replace() -->
       <article class="card" style="--accent:var(--c-replace)">
-        <span class="name">.replace() <span class="tag">metoda</span></span>
-        <p class="desc">Zamienia tylko <strong>pierwsze wystąpienie</strong> podanego fragmentu. Reszta zostaje bez zmian.</p>
+        <span class="name">.replace() <span class="tag" data-i18n="tagMethod">metoda</span></span>
+        <p class="desc" data-i18n-html="dReplace">Zamienia tylko <strong>pierwsze wystąpienie</strong> podanego fragmentu. Reszta zostaje bez zmian.</p>
         <div class="stage">
           <input class="field" id="replaceIn" placeholder="wpisz tekst…" value="error i error i error">
           <div style="display:flex;gap:6px;margin-top:6px;width:100%">
@@ -375,13 +395,13 @@
           <div class="readout" id="replaceOut"></div>
         </div>
         <code class="snippet"><span class="k">let</span> fixed = text.<span class="m">replace</span>(<span class="s">"error"</span>, <span class="s">"OK"</span>);
-<span class="c">// zamienia TYLKO pierwsze</span></code>
+<span class="c" data-i18n="cReplace">// zamienia TYLKO pierwsze</span></code>
       </article>
 
       <!-- slice() -->
       <article class="card" style="--accent:var(--c-slice)">
-        <span class="name">.slice() <span class="tag">metoda</span></span>
-        <p class="desc">Wycina fragment stringa od indeksu <strong>start</strong> do <strong>end</strong> (bez end). Indeksy liczone od 0.</p>
+        <span class="name">.slice() <span class="tag" data-i18n="tagMethod">metoda</span></span>
+        <p class="desc" data-i18n-html="dSlice">Wycina fragment stringa od indeksu <strong>start</strong> do <strong>end</strong> (bez end). Indeksy liczone od 0.</p>
         <div class="stage">
           <input class="field" id="sliceIn" placeholder="wpisz tekst…" value="JavaScript">
           <div style="display:flex;gap:6px;margin-top:6px;width:100%">
@@ -396,32 +416,401 @@
 
       <!-- Porównanie: właściwość vs metoda -->
       <article class="card" style="--accent:#ffd23f;border-style:dashed">
-        <span class="name" style="color:#ffd23f">⚡ Właściwość vs Metoda</span>
-        <p class="desc">Częsty błąd uczniów! <strong>Właściwość</strong> nie ma nawiasów, <strong>metoda</strong> zawsze ma <code style="font-family:'Fira Code',monospace;color:#ffd23f">()</code>.</p>
+        <span class="name" style="color:#ffd23f" data-i18n="cmpTitle">⚡ Właściwość vs Metoda</span>
+        <p class="desc" data-i18n-html="cmpDesc">Częsty błąd uczniów! <strong>Właściwość</strong> nie ma nawiasów, <strong>metoda</strong> zawsze ma <code style="font-family:'Fira Code',monospace;color:#ffd23f">()</code>.</p>
         <div class="stage" style="text-align:left;align-items:stretch">
-          <div class="readout" style="font-size:.78rem;line-height:1.7">
+          <div class="readout" style="font-size:.78rem;line-height:1.7" data-i18n-html="cmpLines">
             <span style="color:#5ce6a0">✓</span> text<span style="color:#ffd23f">.length</span> — właściwość, <strong>BEZ</strong> nawiasów<br>
             <span style="color:#5ce6a0">✓</span> text<span style="color:#f58220">.toUpperCase()</span> — metoda, nawiasy <strong>obowiązkowe</strong><br>
             <span style="color:#ff5d73">✗</span> <s style="color:#5a5580">text.length()</s> — <span style="color:#ff5d73">BŁĄD!</span><br>
             <span style="color:#ff5d73">✗</span> <s style="color:#5a5580">text.toUpperCase</s> — <span style="color:#ff5d73">BŁĄD!</span> (brak nawiasów)
           </div>
         </div>
-        <code class="snippet"><span class="c">// Zapamiętaj: .length to JEDYNA</span>
-<span class="c">// właściwość na tej ściądze.</span>
-<span class="c">// Cała reszta to metody z ().</span></code>
+        <code class="snippet"><span class="c" data-i18n="cCmp1">// Zapamiętaj: .length to JEDYNA</span>
+<span class="c" data-i18n="cCmp2">// właściwość na tej ściądze.</span>
+<span class="c" data-i18n="cCmp3">// Cała reszta to metody z ().</span></code>
       </article>
 
     </section>
   </div>
 
   <footer>
-    <div class="wrap">
+    <div class="wrap" data-i18n-html="footer">
       Wskazówka: piaskownica po lewej reaguje na każdą zmianę tekstu — pokazuje wynik <strong>wszystkich metod</strong> jednocześnie. Karty pozwalają testować metody z <strong>własnymi parametrami</strong>. Każda metoda (oprócz <code>.length</code>) zwraca nową wartość — <strong>oryginał się nie zmienia</strong>.
     </div>
   </footer>
 </div>
 
 <script>
+  // ========== LANGUAGES ==========
+  const I18N = {
+ "pl": {
+  "h1": "Metody klasy <em>String</em>",
+  "cmpTitle": "⚡ Właściwość vs Metoda",
+  "title": "Metody klasy String · JavaScript",
+  "eyebrow": "Ściąga · <b>JavaScript String</b>",
+  "lede": "Interaktywny przegląd <strong>11 metod i właściwości</strong> tekstowych używanych w lekcji <strong>„Input System — Turniej\"</strong>. Wpisz tekst w piaskownicę po lewej i obserwuj wyniki na żywo, albo testuj każdą metodę osobno na kartach.",
+  "sandbox": "Piaskownica",
+  "tagMethod": "metoda",
+  "tagProp": "właściwość",
+  "tagArrMethod": "metoda tablicy",
+  "tagChain": "łańcuch",
+  "dTrim": "Usuwa białe znaki (spacje, tabulatory) z <strong>początku i końca</strong> stringa. Nie zmienia środka tekstu.",
+  "dUpper": "Zwraca <strong>nowy string</strong> z wszystkimi literami zamienionymi na wielkie. Oryginał się nie zmienia.",
+  "dLower": "Zwraca nowy string z wszystkimi literami zamienionymi na <strong>małe</strong>. Przydatne przed porównywaniem.",
+  "dLength": "Zwraca <strong>liczbę znaków</strong> w stringu (łącznie ze spacjami). Uwaga: to właściwość — <strong>bez nawiasów!</strong>",
+  "dIncludes": "Sprawdza, czy string zawiera podany fragment. Zwraca <strong>true</strong> albo <strong>false</strong>. Rozróżnia wielkość liter!",
+  "dSplit": "Rozbija string na <strong>tablicę</strong> według podanego separatora. <code style=\"font-family:'Fira Code',monospace;color:var(--c-split)\">split(\"\")</code> — każdy znak osobno.",
+  "dJoin": "Skleja elementy tablicy w <strong>jeden string</strong>, wstawiając między nie podany łącznik.",
+  "dReverse": "<strong>Odwracanie tekstu</strong> — łańcuch trzech metod: rozbij na znaki, odwróć tablicę, sklej z powrotem.",
+  "dReplaceAll": "Zamienia <strong>wszystkie wystąpienia</strong> podanego fragmentu na inny tekst.",
+  "dReplace": "Zamienia tylko <strong>pierwsze wystąpienie</strong> podanego fragmentu. Reszta zostaje bez zmian.",
+  "dSlice": "Wycina fragment stringa od indeksu <strong>start</strong> do <strong>end</strong> (bez end). Indeksy liczone od 0.",
+  "cmpDesc": "Częsty błąd uczniów! <strong>Właściwość</strong> nie ma nawiasów, <strong>metoda</strong> zawsze ma <code style=\"font-family:'Fira Code',monospace;color:#ffd23f\">()</code>.",
+  "cTrim": "// \"  Ala  \" → \"Ala\"",
+  "cUpper": "// \"ala\" → \"ALA\"",
+  "cLower": "// \"ALA\" → \"ala\"",
+  "cLength": "// \"abc\" → 3 (bez nawiasów!)",
+  "cIncludes": "// rozróżnia WIELKIE/małe!",
+  "cReplaceAll": "// zamienia KAŻDE wystąpienie",
+  "cReplace": "// zamienia TYLKO pierwsze",
+  "cCmp1": "// Zapamiętaj: .length to JEDYNA",
+  "cCmp2": "// właściwość na tej ściądze.",
+  "cCmp3": "// Cała reszta to metody z ().",
+  "cmpLines": "\n            <span style=\"color:#5ce6a0\">✓</span> text<span style=\"color:#ffd23f\">.length</span> — właściwość, <strong>BEZ</strong> nawiasów<br>\n            <span style=\"color:#5ce6a0\">✓</span> text<span style=\"color:#f58220\">.toUpperCase()</span> — metoda, nawiasy <strong>obowiązkowe</strong><br>\n            <span style=\"color:#ff5d73\">✗</span> <s style=\"color:#5a5580\">text.length()</s> — <span style=\"color:#ff5d73\">BŁĄD!</span><br>\n            <span style=\"color:#ff5d73\">✗</span> <s style=\"color:#5a5580\">text.toUpperCase</s> — <span style=\"color:#ff5d73\">BŁĄD!</span> (brak nawiasów)\n          ",
+  "footer": "Wskazówka: piaskownica po lewej reaguje na każdą zmianę tekstu — pokazuje wynik <strong>wszystkich metod</strong> jednocześnie. Karty pozwalają testować metody z <strong>własnymi parametrami</strong>. Każda metoda (oprócz <code>.length</code>) zwraca nową wartość — <strong>oryginał się nie zmienia</strong>.",
+  "err": "błąd",
+  "charCount": "Liczba znaków:",
+  "found": "znaleziono!",
+  "notFound": "nie znaleziono",
+  "trimRemoved": {
+   "one": "usunięto {n} spacji",
+   "other": "usunięto {n} spacji"
+  },
+  "ph": {
+   "playInput": "Wpisz tekst i obserwuj…",
+   "trimIn": "  spróbuj ze spacjami  ",
+   "upperIn": "wpisz tekst…",
+   "lowerIn": "wpisz tekst…",
+   "lengthIn": "wpisz tekst…",
+   "includesIn": "wpisz zdanie…",
+   "includesNeedle": "szukany fragment…",
+   "splitIn": "wpisz tekst…",
+   "splitSep": "separator…",
+   "joinIn": "elementy po przecinku…",
+   "joinGlue": "łącznik…",
+   "reverseIn": "wpisz tekst…",
+   "replaceAllIn": "wpisz tekst…",
+   "raFind": "szukaj…",
+   "raReplace": "zamień na…",
+   "replaceIn": "wpisz tekst…",
+   "rFind": "szukaj…",
+   "rReplace": "zamień na…",
+   "sliceIn": "wpisz tekst…",
+   "sliceStart": "start",
+   "sliceEnd": "end"
+  },
+  "val": {
+   "playInput": "  Hello JavaScript  ",
+   "trimIn": "  Giganci  ",
+   "upperIn": "hello",
+   "lowerIn": "JavaScript",
+   "lengthIn": "Giganci",
+   "includesIn": "Lubię JavaScript!",
+   "includesNeedle": "java",
+   "splitIn": "one-two-three",
+   "splitSep": "-",
+   "joinIn": "G,i,g,a,n,c,i",
+   "joinGlue": ".",
+   "reverseIn": "programowanie",
+   "replaceAllIn": "bug w kodzie i kolejny bug",
+   "raFind": "bug",
+   "raReplace": "***",
+   "replaceIn": "error i error i error",
+   "rFind": "error",
+   "rReplace": "OK",
+   "sliceIn": "JavaScript",
+   "sliceStart": "0",
+   "sliceEnd": "4"
+  }
+ },
+ "en": {
+  "h1": "Methods of the <em>String</em> class",
+  "cmpTitle": "⚡ Property vs Method",
+  "title": "String class methods · JavaScript",
+  "eyebrow": "Cheat sheet · <b>JavaScript String</b>",
+  "lede": "An interactive overview of <strong>11 string methods and properties</strong> used in the <strong>“Input System — Tournament”</strong> lesson. Type text into the sandbox on the left and watch the results live, or test each method separately on the cards.",
+  "sandbox": "Sandbox",
+  "tagMethod": "method",
+  "tagProp": "property",
+  "tagArrMethod": "array method",
+  "tagChain": "chain",
+  "dTrim": "Removes whitespace (spaces, tabs) from the <strong>beginning and end</strong> of a string. It doesn't change the middle of the text.",
+  "dUpper": "Returns a <strong>new string</strong> with all letters converted to uppercase. The original doesn't change.",
+  "dLower": "Returns a new string with all letters converted to <strong>lowercase</strong>. Useful before comparing.",
+  "dLength": "Returns the <strong>number of characters</strong> in a string (spaces included). Note: it's a property — <strong>no parentheses!</strong>",
+  "dIncludes": "Checks whether a string contains the given fragment. Returns <strong>true</strong> or <strong>false</strong>. It's case-sensitive!",
+  "dSplit": "Splits a string into an <strong>array</strong> using the given separator. <code style=\"font-family:'Fira Code',monospace;color:var(--c-split)\">split(\"\")</code> — every character separately.",
+  "dJoin": "Joins the elements of an array into <strong>one string</strong>, putting the given separator between them.",
+  "dReverse": "<strong>Reversing text</strong> — a chain of three methods: split into characters, reverse the array, join it back together.",
+  "dReplaceAll": "Replaces <strong>all occurrences</strong> of the given fragment with another text.",
+  "dReplace": "Replaces only the <strong>first occurrence</strong> of the given fragment. The rest stays unchanged.",
+  "dSlice": "Cuts out a part of the string from index <strong>start</strong> to <strong>end</strong> (end not included). Indexes start at 0.",
+  "cmpDesc": "A common student mistake! A <strong>property</strong> has no parentheses, a <strong>method</strong> always has <code style=\"font-family:'Fira Code',monospace;color:#ffd23f\">()</code>.",
+  "cTrim": "// \"  Amy  \" → \"Amy\"",
+  "cUpper": "// \"amy\" → \"AMY\"",
+  "cLower": "// \"AMY\" → \"amy\"",
+  "cLength": "// \"abc\" → 3 (no parentheses!)",
+  "cIncludes": "// case-sensitive: UPPER/lower!",
+  "cReplaceAll": "// replaces EVERY occurrence",
+  "cReplace": "// replaces ONLY the first one",
+  "cCmp1": "// Remember: .length is the ONLY",
+  "cCmp2": "// property on this cheat sheet.",
+  "cCmp3": "// Everything else is a method with ().",
+  "cmpLines": "\n            <span style=\"color:#5ce6a0\">✓</span> text<span style=\"color:#ffd23f\">.length</span> — property, <strong>NO</strong> parentheses<br>\n            <span style=\"color:#5ce6a0\">✓</span> text<span style=\"color:#f58220\">.toUpperCase()</span> — method, parentheses <strong>required</strong><br>\n            <span style=\"color:#ff5d73\">✗</span> <s style=\"color:#5a5580\">text.length()</s> — <span style=\"color:#ff5d73\">ERROR!</span><br>\n            <span style=\"color:#ff5d73\">✗</span> <s style=\"color:#5a5580\">text.toUpperCase</s> — <span style=\"color:#ff5d73\">ERROR!</span> (no parentheses)\n          ",
+  "footer": "Tip: the sandbox on the left reacts to every change in the text — it shows the result of <strong>all the methods</strong> at once. The cards let you test the methods with <strong>your own parameters</strong>. Every method (except <code>.length</code>) returns a new value — <strong>the original doesn't change</strong>.",
+  "err": "error",
+  "charCount": "Number of characters:",
+  "found": "found!",
+  "notFound": "not found",
+  "trimRemoved": {
+   "one": "removed {n} space",
+   "other": "removed {n} spaces"
+  },
+  "ph": {
+   "playInput": "Type text and watch…",
+   "trimIn": "  try it with spaces  ",
+   "upperIn": "type text…",
+   "lowerIn": "type text…",
+   "lengthIn": "type text…",
+   "includesIn": "type a sentence…",
+   "includesNeedle": "fragment to find…",
+   "splitIn": "type text…",
+   "splitSep": "separator…",
+   "joinIn": "comma-separated items…",
+   "joinGlue": "separator…",
+   "reverseIn": "type text…",
+   "replaceAllIn": "type text…",
+   "raFind": "find…",
+   "raReplace": "replace with…",
+   "replaceIn": "type text…",
+   "rFind": "find…",
+   "rReplace": "replace with…",
+   "sliceIn": "type text…",
+   "sliceStart": "start",
+   "sliceEnd": "end"
+  },
+  "val": {
+   "playInput": "  Hello JavaScript  ",
+   "trimIn": "  Coding Giants  ",
+   "upperIn": "hello",
+   "lowerIn": "JavaScript",
+   "lengthIn": "Coding Giants",
+   "includesIn": "I like JavaScript!",
+   "includesNeedle": "java",
+   "splitIn": "one-two-three",
+   "splitSep": "-",
+   "joinIn": "G,i,a,n,t,s",
+   "joinGlue": ".",
+   "reverseIn": "programming",
+   "replaceAllIn": "a bug in the code and another bug",
+   "raFind": "bug",
+   "raReplace": "***",
+   "replaceIn": "error and error and error",
+   "rFind": "error",
+   "rReplace": "OK",
+   "sliceIn": "JavaScript",
+   "sliceStart": "0",
+   "sliceEnd": "4"
+  }
+ },
+ "es": {
+  "h1": "Métodos de la clase <em>String</em>",
+  "cmpTitle": "⚡ Propiedad vs. método",
+  "title": "Métodos de la clase String · JavaScript",
+  "eyebrow": "Chuleta · <b>JavaScript String</b>",
+  "lede": "Un repaso interactivo de <strong>11 métodos y propiedades</strong> de texto usados en la lección <strong>«Input System — Torneo»</strong>. Escribe un texto en la zona de pruebas de la izquierda y observa los resultados en directo, o prueba cada método por separado en las tarjetas.",
+  "sandbox": "Zona de pruebas",
+  "tagMethod": "método",
+  "tagProp": "propiedad",
+  "tagArrMethod": "método de array",
+  "tagChain": "cadena",
+  "dTrim": "Elimina los espacios en blanco (espacios, tabulaciones) del <strong>principio y del final</strong> del string. No cambia el centro del texto.",
+  "dUpper": "Devuelve un <strong>nuevo string</strong> con todas las letras convertidas a mayúsculas. El original no cambia.",
+  "dLower": "Devuelve un nuevo string con todas las letras convertidas a <strong>minúsculas</strong>. Útil antes de comparar.",
+  "dLength": "Devuelve el <strong>número de caracteres</strong> del string (incluidos los espacios). Ojo: es una propiedad — <strong>¡sin paréntesis!</strong>",
+  "dIncludes": "Comprueba si el string contiene el fragmento indicado. Devuelve <strong>true</strong> o <strong>false</strong>. ¡Distingue entre mayúsculas y minúsculas!",
+  "dSplit": "Divide el string en un <strong>array</strong> según el separador indicado. <code style=\"font-family:'Fira Code',monospace;color:var(--c-split)\">split(\"\")</code> — cada carácter por separado.",
+  "dJoin": "Une los elementos de un array en <strong>un solo string</strong>, poniendo entre ellos el separador indicado.",
+  "dReverse": "<strong>Invertir un texto</strong> — una cadena de tres métodos: divide en caracteres, invierte el array y vuelve a unirlo.",
+  "dReplaceAll": "Sustituye <strong>todas las apariciones</strong> del fragmento indicado por otro texto.",
+  "dReplace": "Sustituye solo la <strong>primera aparición</strong> del fragmento indicado. El resto no cambia.",
+  "dSlice": "Extrae un fragmento del string desde el índice <strong>start</strong> hasta <strong>end</strong> (sin incluir end). Los índices empiezan en 0.",
+  "cmpDesc": "¡Un error frecuente! Una <strong>propiedad</strong> no lleva paréntesis; un <strong>método</strong> siempre lleva <code style=\"font-family:'Fira Code',monospace;color:#ffd23f\">()</code>.",
+  "cTrim": "// \"  Ana  \" → \"Ana\"",
+  "cUpper": "// \"ana\" → \"ANA\"",
+  "cLower": "// \"ANA\" → \"ana\"",
+  "cLength": "// \"abc\" → 3 (¡sin paréntesis!)",
+  "cIncludes": "// ¡distingue MAYÚSCULAS/minúsculas!",
+  "cReplaceAll": "// sustituye CADA aparición",
+  "cReplace": "// sustituye SOLO la primera",
+  "cCmp1": "// Recuerda: .length es la ÚNICA",
+  "cCmp2": "// propiedad de esta chuleta.",
+  "cCmp3": "// Todo lo demás son métodos con ().",
+  "cmpLines": "\n            <span style=\"color:#5ce6a0\">✓</span> text<span style=\"color:#ffd23f\">.length</span> — propiedad, <strong>SIN</strong> paréntesis<br>\n            <span style=\"color:#5ce6a0\">✓</span> text<span style=\"color:#f58220\">.toUpperCase()</span> — método, paréntesis <strong>obligatorios</strong><br>\n            <span style=\"color:#ff5d73\">✗</span> <s style=\"color:#5a5580\">text.length()</s> — <span style=\"color:#ff5d73\">¡ERROR!</span><br>\n            <span style=\"color:#ff5d73\">✗</span> <s style=\"color:#5a5580\">text.toUpperCase</s> — <span style=\"color:#ff5d73\">¡ERROR!</span> (sin paréntesis)\n          ",
+  "footer": "Consejo: la zona de pruebas de la izquierda reacciona a cada cambio del texto — muestra el resultado de <strong>todos los métodos</strong> a la vez. Las tarjetas permiten probar los métodos con <strong>tus propios parámetros</strong>. Cada método (excepto <code>.length</code>) devuelve un valor nuevo — <strong>el original no cambia</strong>.",
+  "err": "error",
+  "charCount": "Número de caracteres:",
+  "found": "¡encontrado!",
+  "notFound": "no encontrado",
+  "trimRemoved": {
+   "one": "se eliminó {n} espacio",
+   "other": "se eliminaron {n} espacios"
+  },
+  "ph": {
+   "playInput": "Escribe un texto y observa…",
+   "trimIn": "  prueba con espacios  ",
+   "upperIn": "escribe un texto…",
+   "lowerIn": "escribe un texto…",
+   "lengthIn": "escribe un texto…",
+   "includesIn": "escribe una frase…",
+   "includesNeedle": "fragmento a buscar…",
+   "splitIn": "escribe un texto…",
+   "splitSep": "separador…",
+   "joinIn": "elementos separados por comas…",
+   "joinGlue": "separador…",
+   "reverseIn": "escribe un texto…",
+   "replaceAllIn": "escribe un texto…",
+   "raFind": "buscar…",
+   "raReplace": "sustituir por…",
+   "replaceIn": "escribe un texto…",
+   "rFind": "buscar…",
+   "rReplace": "sustituir por…",
+   "sliceIn": "escribe un texto…",
+   "sliceStart": "start",
+   "sliceEnd": "end"
+  },
+  "val": {
+   "playInput": "  Hello JavaScript  ",
+   "trimIn": "  Coding Giants  ",
+   "upperIn": "hello",
+   "lowerIn": "JavaScript",
+   "lengthIn": "Coding Giants",
+   "includesIn": "¡Me gusta JavaScript!",
+   "includesNeedle": "java",
+   "splitIn": "one-two-three",
+   "splitSep": "-",
+   "joinIn": "G,i,a,n,t,s",
+   "joinGlue": ".",
+   "reverseIn": "programación",
+   "replaceAllIn": "un bug en el código y otro bug",
+   "raFind": "bug",
+   "raReplace": "***",
+   "replaceIn": "error y error y error",
+   "rFind": "error",
+   "rReplace": "OK",
+   "sliceIn": "JavaScript",
+   "sliceStart": "0",
+   "sliceEnd": "4"
+  }
+ },
+ "de": {
+  "h1": "Methoden der Klasse <em>String</em>",
+  "cmpTitle": "⚡ Eigenschaft vs. Methode",
+  "title": "Methoden der Klasse String · JavaScript",
+  "eyebrow": "Spickzettel · <b>JavaScript String</b>",
+  "lede": "Ein interaktiver Überblick über <strong>11 String-Methoden und -Eigenschaften</strong> aus der Lektion <strong>„Input System — Turnier“</strong>. Gib links Text in die Sandbox ein und beobachte die Ergebnisse live, oder teste jede Methode einzeln auf den Karten.",
+  "sandbox": "Sandbox",
+  "tagMethod": "Methode",
+  "tagProp": "Eigenschaft",
+  "tagArrMethod": "Array-Methode",
+  "tagChain": "Kette",
+  "dTrim": "Entfernt Leerraum (Leerzeichen, Tabulatoren) am <strong>Anfang und Ende</strong> eines Strings. Die Mitte des Textes bleibt unverändert.",
+  "dUpper": "Gibt einen <strong>neuen String</strong> zurück, in dem alle Buchstaben großgeschrieben sind. Das Original bleibt unverändert.",
+  "dLower": "Gibt einen neuen String zurück, in dem alle Buchstaben <strong>kleingeschrieben</strong> sind. Nützlich vor dem Vergleichen.",
+  "dLength": "Gibt die <strong>Anzahl der Zeichen</strong> im String zurück (Leerzeichen mitgezählt). Achtung: Das ist eine Eigenschaft — <strong>ohne Klammern!</strong>",
+  "dIncludes": "Prüft, ob ein String den angegebenen Teil enthält. Gibt <strong>true</strong> oder <strong>false</strong> zurück. Unterscheidet Groß- und Kleinschreibung!",
+  "dSplit": "Zerlegt einen String anhand des angegebenen Trennzeichens in ein <strong>Array</strong>. <code style=\"font-family:'Fira Code',monospace;color:var(--c-split)\">split(\"\")</code> — jedes Zeichen einzeln.",
+  "dJoin": "Fügt die Elemente eines Arrays zu <strong>einem String</strong> zusammen und setzt das angegebene Verbindungszeichen dazwischen.",
+  "dReverse": "<strong>Text umdrehen</strong> — eine Kette aus drei Methoden: in Zeichen zerlegen, Array umkehren, wieder zusammenfügen.",
+  "dReplaceAll": "Ersetzt <strong>alle Vorkommen</strong> des angegebenen Teils durch einen anderen Text.",
+  "dReplace": "Ersetzt nur das <strong>erste Vorkommen</strong> des angegebenen Teils. Der Rest bleibt unverändert.",
+  "dSlice": "Schneidet einen Teil des Strings vom Index <strong>start</strong> bis <strong>end</strong> aus (end nicht eingeschlossen). Die Indizes beginnen bei 0.",
+  "cmpDesc": "Ein häufiger Fehler! Eine <strong>Eigenschaft</strong> hat keine Klammern, eine <strong>Methode</strong> hat immer <code style=\"font-family:'Fira Code',monospace;color:#ffd23f\">()</code>.",
+  "cTrim": "// \"  Anna  \" → \"Anna\"",
+  "cUpper": "// \"anna\" → \"ANNA\"",
+  "cLower": "// \"ANNA\" → \"anna\"",
+  "cLength": "// \"abc\" → 3 (ohne Klammern!)",
+  "cIncludes": "// unterscheidet GROSS/klein!",
+  "cReplaceAll": "// ersetzt JEDES Vorkommen",
+  "cReplace": "// ersetzt NUR das erste",
+  "cCmp1": "// Merke: .length ist die EINZIGE",
+  "cCmp2": "// Eigenschaft auf diesem Spickzettel.",
+  "cCmp3": "// Alles andere sind Methoden mit ().",
+  "cmpLines": "\n            <span style=\"color:#5ce6a0\">✓</span> text<span style=\"color:#ffd23f\">.length</span> — Eigenschaft, <strong>OHNE</strong> Klammern<br>\n            <span style=\"color:#5ce6a0\">✓</span> text<span style=\"color:#f58220\">.toUpperCase()</span> — Methode, Klammern <strong>Pflicht</strong><br>\n            <span style=\"color:#ff5d73\">✗</span> <s style=\"color:#5a5580\">text.length()</s> — <span style=\"color:#ff5d73\">FEHLER!</span><br>\n            <span style=\"color:#ff5d73\">✗</span> <s style=\"color:#5a5580\">text.toUpperCase</s> — <span style=\"color:#ff5d73\">FEHLER!</span> (keine Klammern)\n          ",
+  "footer": "Tipp: Die Sandbox links reagiert auf jede Textänderung — sie zeigt das Ergebnis <strong>aller Methoden</strong> gleichzeitig. Auf den Karten kannst du die Methoden mit <strong>eigenen Parametern</strong> testen. Jede Methode (außer <code>.length</code>) gibt einen neuen Wert zurück — <strong>das Original bleibt unverändert</strong>.",
+  "err": "Fehler",
+  "charCount": "Anzahl der Zeichen:",
+  "found": "gefunden!",
+  "notFound": "nicht gefunden",
+  "trimRemoved": {
+   "one": "{n} Leerzeichen entfernt",
+   "other": "{n} Leerzeichen entfernt"
+  },
+  "ph": {
+   "playInput": "Text eingeben und beobachten…",
+   "trimIn": "  probier es mit Leerzeichen  ",
+   "upperIn": "Text eingeben…",
+   "lowerIn": "Text eingeben…",
+   "lengthIn": "Text eingeben…",
+   "includesIn": "Satz eingeben…",
+   "includesNeedle": "gesuchter Teil…",
+   "splitIn": "Text eingeben…",
+   "splitSep": "Trennzeichen…",
+   "joinIn": "Elemente mit Kommas…",
+   "joinGlue": "Verbinder…",
+   "reverseIn": "Text eingeben…",
+   "replaceAllIn": "Text eingeben…",
+   "raFind": "suchen…",
+   "raReplace": "ersetzen durch…",
+   "replaceIn": "Text eingeben…",
+   "rFind": "suchen…",
+   "rReplace": "ersetzen durch…",
+   "sliceIn": "Text eingeben…",
+   "sliceStart": "start",
+   "sliceEnd": "end"
+  },
+  "val": {
+   "playInput": "  Hello JavaScript  ",
+   "trimIn": "  Coding Giants  ",
+   "upperIn": "hello",
+   "lowerIn": "JavaScript",
+   "lengthIn": "Coding Giants",
+   "includesIn": "Ich mag JavaScript!",
+   "includesNeedle": "java",
+   "splitIn": "one-two-three",
+   "splitSep": "-",
+   "joinIn": "G,i,a,n,t,s",
+   "joinGlue": ".",
+   "reverseIn": "Programmieren",
+   "replaceAllIn": "ein Bug im Code und noch ein Bug",
+   "raFind": "Bug",
+   "raReplace": "***",
+   "replaceIn": "error und error und error",
+   "rFind": "error",
+   "rReplace": "OK",
+   "sliceIn": "JavaScript",
+   "sliceStart": "0",
+   "sliceEnd": "4"
+  }
+ }
+};
+  const LANGS = ['pl','en','es','de'];
+  let lang = 'pl';
+  const T = () => I18N[lang];
+  const fmt = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k]);
+  const plural = (f, n) => fmt(n === 1 ? f.one : f.other, { n });
+
   // ========== LIVE PLAYGROUND ==========
   const playInput = document.getElementById('playInput');
   const liveResults = document.getElementById('liveResults');
@@ -446,7 +835,7 @@
     METHODS.forEach(m => {
       const li = document.createElement('li');
       let result;
-      try { result = m.fn(text); } catch(e){ result = 'błąd'; }
+      try { result = m.fn(text); } catch(e){ result = T().err; }
       li.innerHTML =
         '<span class="method"><span class="dot" style="background:'+m.color+'"></span>'+m.name+'</span>' +
         '<span class="val">' + escHtml(String(result)) + '</span>';
@@ -467,7 +856,7 @@
   function updateTrim(){
     const v = trimIn.value;
     const trimmed = v.trim();
-    trimOut.innerHTML = '"<span>'+escHtml(trimmed)+'</span>" (usunięto '+(v.length - trimmed.length)+' spacji)';
+    trimOut.innerHTML = '"<span>'+escHtml(trimmed)+'</span>" ('+plural(T().trimRemoved, v.length - trimmed.length)+')';
   }
   trimIn.addEventListener('input', updateTrim);
   updateTrim();
@@ -494,7 +883,7 @@
   const lengthIn = document.getElementById('lengthIn');
   const lengthOut = document.getElementById('lengthOut');
   function updateLength(){
-    lengthOut.innerHTML = 'Liczba znaków: <span>'+lengthIn.value.length+'</span>';
+    lengthOut.innerHTML = escHtml(T().charCount)+' <span>'+lengthIn.value.length+'</span>';
   }
   lengthIn.addEventListener('input', updateLength);
   updateLength();
@@ -508,8 +897,8 @@
     const needle = includesNeedle.value;
     const found = text.includes(needle);
     includesOut.innerHTML = found
-      ? '<span style="color:#5ce6a0">true</span> — znaleziono!'
-      : '<span style="color:#ff5d73">false</span> — nie znaleziono';
+      ? '<span style="color:#5ce6a0">true</span> — '+escHtml(T().found)
+      : '<span style="color:#ff5d73">false</span> — '+escHtml(T().notFound);
   }
   includesIn.addEventListener('input', updateIncludes);
   includesNeedle.addEventListener('input', updateIncludes);
@@ -597,6 +986,39 @@
   sliceStart.addEventListener('input', updateSlice);
   sliceEnd.addEventListener('input', updateSlice);
   updateSlice();
+
+  // ========== LANGUAGE SWITCHING ==========
+  function refreshReadouts(){
+    updatePlayground(); updateTrim(); updateUpper(); updateLower(); updateLength(); updateIncludes();
+    updateSplit(); updateJoin(); updateReverse(); updateReplaceAll(); updateReplace(); updateSlice();
+  }
+  function setLang(l, persist){
+    if(!LANGS.includes(l)) l = 'pl';
+    const prev = lang;
+    lang = l;
+    const t = T();
+    document.documentElement.lang = l;
+    document.title = t.title;
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t[el.dataset.i18n]; });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t[el.dataset.i18nHtml]; });
+    Object.entries(t.ph).forEach(([id, v]) => { const el = document.getElementById(id); if(el) el.placeholder = v; });
+    // sample texts follow the language, but only while the student hasn't changed them
+    Object.entries(t.val).forEach(([id, v]) => {
+      const el = document.getElementById(id);
+      if(el && el.value === I18N[prev].val[id]) el.value = v;
+    });
+    document.querySelectorAll('.lang-btn').forEach(b => {
+      const on = b.dataset.lang === l;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if(persist){ try { localStorage.setItem('quizLang', l); } catch(e){ /* storage unavailable */ } }
+    refreshReadouts();
+  }
+  document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
+  let startLang = 'pl';
+  try { const saved = localStorage.getItem('quizLang'); if(LANGS.includes(saved)) startLang = saved; } catch(e){ /* storage unavailable */ }
+  setLang(startLang, false);
 </script>
 </body>
 </html>
